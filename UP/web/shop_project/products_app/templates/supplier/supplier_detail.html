@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title_name %}{{ supplier.name }} — Рыбацкий двор{% endblock %}
+{% block content %}
+        <div class="page-head"><h1>{{ supplier.name }}</h1></div>
+        <div class="card">
+            <dl>
+                <dt>Телефон</dt><dd>{{ supplier.phone }}</dd>
+                <dt>Email</dt><dd>{{ supplier.email|default:"—" }}</dd>
+                <dt>Адрес</dt><dd>{{ supplier.address|default:"—" }}</dd>
+            </dl>
+            <div class="row-actions">
+                {% if perms.products_app.change_supplier %}<a href="{% url 'supplier_update' supplier.pk %}" class="btn btn-light">Изменить</a>{% endif %}
+                {% if perms.products_app.delete_supplier %}<a href="{% url 'supplier_delete' supplier.pk %}" class="btn btn-danger">Удалить</a>{% endif %}
+                <a href="{% url 'supplier_list' %}" class="btn btn-light">← К списку поставщиков</a>
+            </div>
+        </div>
+{% endblock %}

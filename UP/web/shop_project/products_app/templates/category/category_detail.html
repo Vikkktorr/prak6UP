@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title_name %}{{ category.name }} — Рыбацкий двор{% endblock %}
+{% block content %}
+        <div class="page-head"><h1>{{ category.name }}</h1></div>
+        <div class="card">
+            <p class="muted" style="line-height:1.7;">{{ category.description|default:"Без описания." }}</p>
+            <div class="row-actions" style="margin-top:18px;">
+                {% if perms.products_app.change_category %}<a href="{% url 'category_update' category.pk %}" class="btn btn-light">Изменить</a>{% endif %}
+                {% if perms.products_app.delete_category %}<a href="{% url 'category_delete' category.pk %}" class="btn btn-danger">Удалить</a>{% endif %}
+                <a href="{% url 'category_list' %}" class="btn btn-light">← К списку категорий</a>
+            </div>
+        </div>
+{% endblock %}

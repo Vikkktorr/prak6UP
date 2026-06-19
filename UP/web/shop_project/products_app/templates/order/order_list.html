@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title_name %}Заказы — Рыбацкий двор{% endblock %}
+{% block content %}
+        <div class="page-head">
+            <h1>Заказы</h1>
+            {% if perms.products_app.add_order %}<a href="{% url 'order_create' %}" class="btn btn-primary">+ Добавить заказ</a>{% endif %}
+        </div>
+        <table class="tbl">
+            <tr><th>№</th><th>Покупатель</th><th>Товары</th><th>Статус</th><th>Дата</th><th>Действия</th></tr>
+            {% for order in order_list %}
+            <tr>
+                <td><a href="{% url 'order_detail' order.pk %}">№{{ order.pk }}</a></td>
+                <td>{{ order.user }}</td>
+                <td>{% for pos in order.positions.all %}{{ pos.product.name }} × {{ pos.count }}{% if not forloop.last %}, {% endif %}{% empty %}—{% endfor %}</td>
+                <td>{{ order.status }}</td>
+                <td class="muted">{{ order.created_date|date:"d.m.Y" }}</td>
+                <td><div class="row-actions">
+                    {% if perms.products_app.change_order %}<a href="{% url 'order_update' order.pk %}" class="btn btn-light btn-sm">Изменить</a>{% endif %}
+                    {% if perms.products_app.delete_order %}<a href="{% url 'order_delete' order.pk %}" class="btn btn-danger btn-sm">Удалить</a>{% endif %}
+                </div></td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="6" class="muted">Заказов пока нет.</td></tr>
+            {% endfor %}
+        </table>
+{% endblock %}

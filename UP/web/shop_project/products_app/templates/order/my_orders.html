@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title_name %}Мои заказы — Рыбацкий двор{% endblock %}
+{% block content %}
+        <div class="page-head"><h1>Мои заказы</h1></div>
+        <table class="tbl">
+            <tr><th>№</th><th>Товары</th><th>Статус</th><th>Дата</th></tr>
+            {% for order in order_list %}
+            <tr>
+                <td>№{{ order.pk }}</td>
+                <td>{% for pos in order.positions.all %}{{ pos.product.name }} × {{ pos.count }} шт.{% if not forloop.last %}<br>{% endif %}{% empty %}—{% endfor %}</td>
+                <td>{{ order.status }}</td>
+                <td class="muted">{{ order.created_date|date:"d.m.Y" }}</td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="4" class="muted">У вас пока нет заказов.</td></tr>
+            {% endfor %}
+        </table>
+        <div class="row-actions" style="margin-top:18px;">
+            <a href="{% url 'product_list' %}" class="btn btn-light">← В каталог</a>
+            <a href="{% url 'basket_detail' %}" class="btn btn-light">Корзина</a>
+        </div>
+{% endblock %}

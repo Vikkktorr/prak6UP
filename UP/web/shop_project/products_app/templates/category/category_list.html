@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title_name %}Категории — Рыбацкий двор{% endblock %}
+{% block content %}
+        <div class="page-head">
+            <h1>Категории</h1>
+            {% if perms.products_app.add_category %}<a href="{% url 'category_create' %}" class="btn btn-primary">+ Добавить категорию</a>{% endif %}
+        </div>
+        <table class="tbl">
+            <tr><th>Название</th><th>Описание</th><th>Действия</th></tr>
+            {% for category in category_list %}
+            <tr>
+                <td><a href="{% url 'category_detail' category.pk %}">{{ category.name }}</a></td>
+                <td class="muted">{{ category.description|default:"—"|truncatechars:90 }}</td>
+                <td><div class="row-actions">
+                    {% if perms.products_app.change_category %}<a href="{% url 'category_update' category.pk %}" class="btn btn-light btn-sm">Изменить</a>{% endif %}
+                    {% if perms.products_app.delete_category %}<a href="{% url 'category_delete' category.pk %}" class="btn btn-danger btn-sm">Удалить</a>{% endif %}
+                </div></td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="3" class="muted">Категорий пока нет.</td></tr>
+            {% endfor %}
+        </table>
+{% endblock %}

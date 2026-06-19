@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title_name %}{{ brand.name }} — Рыбацкий двор{% endblock %}
+{% block content %}
+        <div class="page-head"><h1>{{ brand.name }}</h1></div>
+        <div class="card">
+            <div class="detail">
+                <div>
+                    {% if brand.photo %}<img class="photo" src="{{ brand.photo.url }}" alt="{{ brand.name }}">{% else %}<div class="ph-empty">Нет логотипа</div>{% endif %}
+                </div>
+                <div>
+                    <dl>
+                        <dt>Страна</dt><dd>{{ brand.country }}</dd>
+                    </dl>
+                    <p class="muted" style="line-height:1.7;">{{ brand.description|default:"Без описания." }}</p>
+                    <div class="row-actions" style="margin-top:18px;">
+                        {% if perms.products_app.change_brand %}<a href="{% url 'brand_update' brand.pk %}" class="btn btn-light">Изменить</a>{% endif %}
+                        {% if perms.products_app.delete_brand %}<a href="{% url 'brand_delete' brand.pk %}" class="btn btn-danger">Удалить</a>{% endif %}
+                        <a href="{% url 'brand_list' %}" class="btn btn-light">← К списку брендов</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+{% endblock %}

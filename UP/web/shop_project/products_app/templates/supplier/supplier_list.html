@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title_name %}Поставщики — Рыбацкий двор{% endblock %}
+{% block content %}
+        <div class="page-head">
+            <h1>Поставщики</h1>
+            {% if perms.products_app.add_supplier %}<a href="{% url 'supplier_create' %}" class="btn btn-primary">+ Добавить поставщика</a>{% endif %}
+        </div>
+        <table class="tbl">
+            <tr><th>Название</th><th>Телефон</th><th>Email</th><th>Адрес</th><th>Действия</th></tr>
+            {% for supplier in supplier_list %}
+            <tr>
+                <td><a href="{% url 'supplier_detail' supplier.pk %}">{{ supplier.name }}</a></td>
+                <td>{{ supplier.phone }}</td>
+                <td class="muted">{{ supplier.email|default:"—" }}</td>
+                <td class="muted">{{ supplier.address|default:"—" }}</td>
+                <td><div class="row-actions">
+                    {% if perms.products_app.change_supplier %}<a href="{% url 'supplier_update' supplier.pk %}" class="btn btn-light btn-sm">Изменить</a>{% endif %}
+                    {% if perms.products_app.delete_supplier %}<a href="{% url 'supplier_delete' supplier.pk %}" class="btn btn-danger btn-sm">Удалить</a>{% endif %}
+                </div></td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="5" class="muted">Поставщиков пока нет.</td></tr>
+            {% endfor %}
+        </table>
+{% endblock %}

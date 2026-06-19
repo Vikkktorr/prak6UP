@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title_name %}Оформление заказа — Рыбацкий двор{% endblock %}
+{% block content %}
+        <div class="page-head"><h1>Оформление заказа</h1></div>
+        <div class="card narrow">
+            <form action="{% url 'basket_buy' %}" method="post">
+                {% csrf_token %}
+                {{ form_order.as_p }}
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Подтвердить заказ</button>
+                    <a href="{% url 'basket_detail' %}" class="btn btn-light">Обратно к корзине</a>
+                </div>
+            </form>
+        </div>
+{% endblock %}

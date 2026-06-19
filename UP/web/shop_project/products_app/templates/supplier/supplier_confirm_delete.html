@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{%load static%}
+{% block title_name %}
+Удаление позиции {{supplier.name}}
+{%endblock%}
+{% block content %}
+        <div class="card narrow">
+            <h1 style="font-size:22px;margin-bottom:10px;">Удалить поставщика «{{ supplier.name }}»?</h1>
+            <p class="muted" style="margin-bottom:18px;">Это действие нельзя отменить.</p>
+            <form method="post">
+                {% csrf_token %}
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-danger-solid">Удалить</button>
+                    <a href="{% url 'supplier_list' %}" class="btn btn-light">Отмена</a>
+                </div>
+            </form>
+        </div>
+{% endblock %}

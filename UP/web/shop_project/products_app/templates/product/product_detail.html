@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title_name %}{{ product.name }} — Рыбацкий двор{% endblock %}
+{% block content %}
+        <div class="page-head"><h1>{{ product.name }}</h1></div>
+        <div class="card">
+            <div class="detail">
+                <div>
+                    {% if product.photo %}
+                        <img class="photo" src="{{ product.photo.url }}" alt="{{ product.name }}">
+                    {% else %}
+                        <div class="ph-empty">Нет фото</div>
+                    {% endif %}
+                </div>
+                <div>
+                    <div class="price">{{ product.price }} ₽</div>
+                    {% if product.in_stock %}
+                        <span class="pill pill-ok">В наличии</span>
+                    {% else %}
+                        <span class="pill pill-no">Нет в наличии</span>
+                    {% endif %}
+                    <p class="muted" style="margin:14px 0;line-height:1.7;">{{ product.description }}</p>
+                    <dl>
+                        <dt>Категория</dt><dd>{{ product.category }}</dd>
+                        <dt>Бренд</dt><dd>{{ product.brand }}</dd>
+                        <dt>Виды рыбы</dt><dd>{% for fish in product.fish_types.all %}{{ fish.name }}{% if not forloop.last %}, {% endif %}{% empty %}—{% endfor %}</dd>
+                        <dt>Поставщики</dt><dd>{% for s in product.suppliers.all %}{{ s.name }}{% if not forloop.last %}, {% endif %}{% empty %}—{% endfor %}</dd>
+                    </dl>
+                    {% if user.is_authenticated %}
+                    <form method="post" action="{% url 'basket_add' product.pk %}" style="margin:0 0 18px;max-width:260px;">
+                        {% csrf_token %}
+                        {{ form_basket.as_p }}
+                        <button type="submit" class="btn btn-primary">Добавить в корзину</button>
+                    </form>
+                    {% endif %}
+                    <div class="row-actions">
+                        {% if perms.products_app.change_product %}<a href="{% url 'product_update' product.pk %}" class="btn btn-light">Изменить</a>{% endif %}
+                        {% if perms.products_app.delete_product %}<a href="{% url 'product_delete' product.pk %}" class="btn btn-danger">Удалить</a>{% endif %}
+                        <a href="{% url 'product_list' %}" class="btn btn-light">← К списку товаров</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+{% endblock %}

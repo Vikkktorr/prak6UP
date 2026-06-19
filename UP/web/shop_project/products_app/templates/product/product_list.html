@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title_name %}Товары — Рыбацкий двор{% endblock %}
+{% block content %}
+        <div class="page-head">
+            <h1>Товары</h1>
+            {% if perms.products_app.add_product %}<a href="{% url 'product_create' %}" class="btn btn-primary">+ Добавить товар</a>{% endif %}
+        </div>
+
+        <div class="grid">
+            {% for product in product_list %}
+            <div class="pcard">
+                <div class="thumb">
+                    {% if product.photo %}
+                        <img src="{{ product.photo.url }}" alt="{{ product.name }}">
+                    {% else %}
+                        <span class="noimg">Нет фото</span>
+                    {% endif %}
+                </div>
+                <div class="body">
+                    <h3><a href="{% url 'product_detail' product.pk %}">{{ product.name }}</a></h3>
+                    <div class="price">{{ product.price }} ₽</div>
+                    <div class="meta">{{ product.category }} · {{ product.brand }}</div>
+                    {% if product.in_stock %}
+                        <span class="pill pill-ok">В наличии</span>
+                    {% else %}
+                        <span class="pill pill-no">Нет в наличии</span>
+                    {% endif %}
+                </div>
+                <div class="actions">
+                    <a href="{% url 'product_detail' product.pk %}" class="btn btn-light btn-sm">Подробнее</a>
+                    {% if perms.products_app.change_product %}<a href="{% url 'product_update' product.pk %}" class="btn btn-light btn-sm">Изменить</a>{% endif %}
+                    {% if perms.products_app.delete_product %}<a href="{% url 'product_delete' product.pk %}" class="btn btn-danger btn-sm">Удалить</a>{% endif %}
+                </div>
+            </div>
+            {% empty %}
+            <p class="muted">Товаров пока нет.</p>
+            {% endfor %}
+        </div>
+{% endblock %}

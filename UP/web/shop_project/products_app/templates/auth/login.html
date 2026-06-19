@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title_name %}Авторизация — Рыбацкий двор{% endblock %}
+
+{% block content %}
+        <div class="page-head">
+            <h1>Авторизация</h1>
+        </div>
+        <div class="card narrow">
+            <form method="post">
+                {% csrf_token %}
+                {{ form.as_p }}
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Войти</button>
+                    <a href="{% url 'home' %}" class="btn btn-light">Назад</a>
+                </div>
+            </form>
+            <p class="muted" style="margin-top: 18px;">
+                Нет аккаунта? <a href="{% url 'registration_page' %}">Зарегистрироваться</a>
+            </p>
+        </div>
+{% endblock %}

@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title_name %}Контакты — Рыбацкий двор{% endblock %}
+{% block content %}
+        <div class="card prose">
+            <h1>Контакты</h1>
+            <p>Свяжитесь с нами любым удобным способом:</p>
+            <ul class="bullets">
+                <li>Телефон: +7 (900) 123-45-67</li>
+                <li>Электронная почта: info@ribackiy-dvor.ru</li>
+                <li>Время работы: ежедневно с 9:00 до 20:00</li>
+            </ul>
+            <h2>Социальные сети</h2>
+            <ul class="bullets">
+                <li>ВКонтакте: vk.com/ribackiy_dvor</li>
+                <li>Телеграм: @ribackiy_dvor</li>
+            </ul>
+            <p>Подробнее о том, как добраться, смотрите на странице
+                «<a href="{% url 'location' %}">Как нас найти</a>».</p>
+        </div>
+{% endblock %}

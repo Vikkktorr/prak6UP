@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title_name %}{% if form.instance.pk %}Редактирование{% else %}Новый товар{% endif %} — Рыбацкий двор{% endblock %}
+{% block content %}
+        <div class="page-head">
+            <h1>{% if form.instance.pk %}Редактировать товар{% else %}Добавить товар{% endif %}</h1>
+        </div>
+        <div class="card narrow">
+            <form method="post" enctype="multipart/form-data">
+                {% csrf_token %}
+                {{ form.as_p }}
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Сохранить</button>
+                    <a href="{% url 'product_list' %}" class="btn btn-light">Отмена</a>
+                </div>
+            </form>
+        </div>
+{% endblock %}

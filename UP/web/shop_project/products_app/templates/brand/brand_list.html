@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title_name %}Бренды — Рыбацкий двор{% endblock %}
+{% block content %}
+        <div class="page-head">
+            <h1>Бренды</h1>
+            {% if perms.products_app.add_brand %}<a href="{% url 'brand_create' %}" class="btn btn-primary">+ Добавить бренд</a>{% endif %}
+        </div>
+        <div class="grid">
+            {% for brand in brand_list %}
+            <div class="pcard">
+                <div class="thumb">
+                    {% if brand.photo %}<img src="{{ brand.photo.url }}" alt="{{ brand.name }}">{% else %}<span class="noimg">Нет логотипа</span>{% endif %}
+                </div>
+                <div class="body">
+                    <h3><a href="{% url 'brand_detail' brand.pk %}">{{ brand.name }}</a></h3>
+                    <div class="meta">Страна: {{ brand.country }}</div>
+                </div>
+                <div class="actions">
+                    <a href="{% url 'brand_detail' brand.pk %}" class="btn btn-light btn-sm">Подробнее</a>
+                    {% if perms.products_app.change_brand %}<a href="{% url 'brand_update' brand.pk %}" class="btn btn-light btn-sm">Изменить</a>{% endif %}
+                    {% if perms.products_app.delete_brand %}<a href="{% url 'brand_delete' brand.pk %}" class="btn btn-danger btn-sm">Удалить</a>{% endif %}
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+{% endblock %}

@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title_name %}Корзина — Рыбацкий двор{% endblock %}
+{% block content %}
+        <div class="page-head"><h1>Корзина</h1></div>
+        <table class="tbl">
+            <tr>
+                <th>Изображение</th>
+                <th>Товар</th>
+                <th>Количество</th>
+                <th>Цена за шт.</th>
+                <th>Цена за позицию</th>
+                <th>Действие</th>
+            </tr>
+            {% for item in basket %}
+                {% with item.product as product %}
+                <tr>
+                    <td>
+                        {% if product.photo %}
+                            <img src="{{ product.photo.url }}" alt="{{ product.name }}" style="width:64px;height:64px;object-fit:cover;border-radius:8px;">
+                        {% else %}
+                            <span class="noimg">Нет фото</span>
+                        {% endif %}
+                    </td>
+                    <td><a href="{% url 'product_detail' product.pk %}">{{ product.name }}</a></td>
+                    <td>{{ item.count }} шт.</td>
+                    <td>{{ item.price }} ₽</td>
+                    <td>{{ item.total_price }} ₽</td>
+                    <td><a href="{% url 'basket_remove' product.pk %}" class="btn btn-danger btn-sm">Убрать</a></td>
+                </tr>
+                {% endwith %}
+            {% empty %}
+                <tr><td colspan="6" class="muted">Корзина пуста.</td></tr>
+            {% endfor %}
+            {% if basket|length > 0 %}
+            <tr>
+                <td colspan="2"><strong>Всего:</strong></td>
+                <td>{{ basket|length }} шт.</td>
+                <td colspan="2">{{ basket.get_total_price }} ₽</td>
+                <td><a href="{% url 'basket_clear' %}" class="btn btn-danger-solid btn-sm">Очистить</a></td>
+            </tr>
+            {% endif %}
+        </table>
+        <div class="row-actions" style="margin-top:18px;">
+            <a href="{% url 'product_list' %}" class="btn btn-light">← Назад к каталогу</a>
+            {% if basket|length > 0 %}
+                {% if user.is_authenticated %}
+                    <a href="{% url 'order_open' %}" class="btn btn-primary">Оформить заказ</a>
+                {% else %}
+                    <a href="{% url 'login_page' %}" class="btn btn-primary">Войдите, чтобы оформить заказ</a>
+                {% endif %}
+            {% endif %}
+        </div>
+{% endblock %}
